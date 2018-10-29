@@ -46,7 +46,7 @@ Notes about how to deploy this on a live system
 
 if you are already a Jenkins user, you can simply create a pipeline using Jenkinsfile available within this repository(change the environment variables based on your needs). Add URLs to be monitored to the config file(config.yaml). 
 
-Alternatively, you could use below CLI command to get the stack up and running(make sure the artifact is pre-built and pushed to S3). Steps to build code artifact is described in [link](https://github.com/Servana/24x7-website-monitoring-lambda/wiki/Code-Artifact-Build)
+Alternatively, you could use below CLI command to get the stack up and running(make sure the artifact is pre-built and pushed to S3). Steps to build code artifact is described in [link](https://github.com/Servana/24x7-webapps-monitoring-lambda/wiki/Code-Artifact-Build)
 
      ```
      aws cloudformation deploy \
@@ -76,5 +76,5 @@ We use [SemVer](http://semver.org/) for versioning & version is currently mainta
 
 ## License
 
-This project is licensed under the MIT Opensource License. Refer license [file](https://github.com/Servana/24x7-website-monitoring-lambda/blob/master/LICENSE.md) for more details
+This project is licensed under the MIT Opensource License. Refer license [file](https://github.com/Servana/24x7-webapps-monitoring-lambda/blob/master/LICENSE.md) for more details
  
