@@ -21,14 +21,24 @@ These instructions will get you a copy of the project up and running on your loc
    ```
 ## Prerequisites
 
-What things do you need to enable for this monitoring application to work?
+What things do you need to enable for this pinger lambda to work?
 
-    Slack incoming webhook and secret creation in AWS EC2 parameter store. 
+* Slack incoming webhook and secret creation in AWS EC2 parameter store. 
+    
     Follow the instructions specified in [LINK](https://api.slack.com/incoming-webhooks)
 
     Create a secret in parameter store with parameter name: slack_webhook
 
     __Example:__ https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX
+
+* S3 bucket to maintain the state of web applications
+    ```
+    export AWS_DEFAULT_REGION = 'eu-west-1';
+    export BUCKETNAME = 'some-bucket-name';
+    if ! aws s3api head-bucket --bucket $BUCKETNAME 2>/dev/null; then
+      aws s3api create-bucket --bucket $BUCKETNAME --region $AWS_DEFAULT_REGION --create-bucket-configuration LocationConstraint=$AWS_DEFAULT_REGION
+    fi
+    ```
 
 ## Deployment
  
@@ -36,7 +46,7 @@ Notes about how to deploy this on a live system
 
 if you are already a Jenkins user, you can simply create a pipeline using Jenkinsfile available within this repository(change the environment variables based on your needs). Add URLs to be monitored to the config file(config.yaml). 
 
-Alternatively, you could use below CLI command to get the stack up and running(make sure the artifact is pre-built and pushed to S3).
+Alternatively, you could use below CLI command to get the stack up and running(make sure the artifact is pre-built and pushed to S3). Steps to build code artifact is described in link
 
      ```
      aws cloudformation deploy \
