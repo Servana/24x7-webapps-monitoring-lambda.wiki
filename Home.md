@@ -68,7 +68,7 @@ Kindly note that cloud watch custom metrics, alarms & ElasticSearch have separat
 
 ## Versioning
 
-We use [SemVer](http://semver.org/) for versioning. version.prop file maintains the versioning information
+We use [SemVer](http://semver.org/) for versioning & version is currently maintained in static file version.prop 
 
 ## Authors
 
