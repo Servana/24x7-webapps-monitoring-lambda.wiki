@@ -25,7 +25,7 @@ What things do you need to enable for this pinger lambda to work?
 
 * Slack incoming webhook and secret creation in AWS EC2 parameter store. 
     
-    Follow the instructions specified in [LINK](https://api.slack.com/incoming-webhooks)
+    Follow the instructions specified in [link](https://api.slack.com/incoming-webhooks)
 
     Create a secret in parameter store with parameter name: slack_webhook
 
@@ -46,7 +46,7 @@ Notes about how to deploy this on a live system
 
 if you are already a Jenkins user, you can simply create a pipeline using Jenkinsfile available within this repository(change the environment variables based on your needs). Add URLs to be monitored to the config file(config.yaml). 
 
-Alternatively, you could use below CLI command to get the stack up and running(make sure the artifact is pre-built and pushed to S3). Steps to build code artifact is described in link
+Alternatively, you could use below CLI command to get the stack up and running(make sure the artifact is pre-built and pushed to S3). Steps to build code artifact is described in [link](https://github.com/Servana/24x7-website-monitoring-lambda/wiki/Code-Artifact-Build)
 
      ```
      aws cloudformation deploy \
